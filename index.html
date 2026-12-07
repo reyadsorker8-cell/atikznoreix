@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>atikznoreix VIP NUMBER HACK</title>
+  <style>
+    :root {
+      --bg-dark: #010409;
+      --gold: #ffcc00;
+      --cyan: #00f2ff;
+      --win-color: #00ffa3;
+      --loss-color: #ff2e5b;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      width: 100vw;
+      background: #000;
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    /* ব্যাকগ্রাউন্ড ওয়েবসাইট (পুরো স্ক্রিন জুড়ে থাকবে) */
+    #bg-website {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      z-index: 1;
+    }
+
+    /* ফ্লোটিং ও ড্র্যাগেবল হ্যাক কার্ড */
+    .rgb-card {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      width: 240px;
+      height: 360px;
+      min-width: 180px;
+      min-height: 45px;
+      max-width: 95vw;
+      max-height: 90vh;
+      background: var(--bg-dark);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 9999;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+      resize: both; /* নিচের কোণা ধরে ছোট-বড় করার জন্য */
+    }
+
+    /* মিনিমাইজ অবস্থার স্টাইল */
+    .rgb-card.minimized {
+      height: 44px !important;
+      width: 210px !important;
+      resize: none;
+    }
+
+    .rgb-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(var(--cyan), var(--gold), var(--win-color), var(--loss-color), var(--cyan));
+      animation: rotate-border 3.5s linear infinite;
+      z-index: 0;
+    }
+
+    .rgb-card::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      background: var(--bg-dark);
+      border-radius: 15px;
+      z-index: 1;
+    }
+
+    @keyframes rotate-border {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 10;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ড্র্যাগ করার উপরের বার */
+    .drag-header {
+      background: rgba(0, 242, 255, 0.15);
+      border-bottom: 1px solid rgba(0, 242, 255, 0.3);
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: move;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .drag-title {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--cyan);
+      letter-spacing: 0.5px;
+    }
+
+    .control-btns {
+      display: flex;
+      gap: 5px;
+    }
+
+    .ctrl-btn {
+      background: var(--cyan);
+      color: #000;
+      border: none;
+      border-radius: 6px;
+      width: 22px;
+      height: 22px;
+      font-weight: 900;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* পেজ এরিয়া */
+    .page-wrapper {
+      flex-grow: 1;
+      width: 100%;
+      position: relative;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    /* লগইন পেজ */
+    #login-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 10px;
+      height: 100%;
+      box-sizing: border-box;
+    }
+
+    .profile-pic {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+      object-fit: cover;
+      margin-bottom: 8px;
+    }
+
+    .brand-name {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--cyan);
+      text-shadow: 0 0 8px var(--cyan);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .pass-input {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--cyan);
+      padding: 8px 12px;
+      border-radius: 10px;
+      color: #fff;
+      text-align: center;
+      width: 80%;
+      font-size: 13px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .login-btn {
+      background: var(--cyan);
+      color: #000;
+      padding: 8px 35px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 0 15px var(--cyan);
+    }
+
+    /* মেইন হ্যাক কনটেন্ট */
+    #main-content {
+      display: none;
+      flex-direction: column;
+      height: 100%;
+      width: 100%;
+    }
+
+    .top-section {
+      padding: 8px 8px 4px;
+      text-align: center;
+    }
+
+    #top-period {
+      font-size: 11px;
+      font-weight: bold;
+      font-family: monospace;
+      color: #ccc;
+    }
+
+    #sig-display {
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--gold);
+      text-shadow: 0 0 15px var(--gold);
+      line-height: 1.1;
+      margin: 2px 0;
+    }
+
+    .lucky-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 4px 0;
+    }
+
+    .lucky-num {
+      width: 32px;
+      height: 32px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--gold);
+      background: rgba(255, 204, 0, 0.1);
+    }
+
+    .timer-box {
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--cyan);
+      margin-top: 4px;
+      background: rgba(0, 242, 255, 0.1);
+      padding: 2px 14px;
+      border-radius: 50px;
+      border: 1px solid var(--cyan);
+      display: inline-block;
+    }
+
+    .stats-container {
+      margin: 6px 8px;
+      text-align: center;
+    }
+
+    #accuracy-val {
+      color: #00ffa3;
+      font-size: 10px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .count-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 3px;
+      font-size: 9px;
+      font-weight: bold;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 5px;
+      border-radius: 8px;
+    }
+
+    .history-section {
+      flex-grow: 1;
+      overflow-y: auto;
+      margin: 2px 8px 8px;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+    }
+
+    .log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
+    }
+
+    .log-table th {
+      position: sticky;
+      top: 0;
+      background: #0d1117;
+      color: var(--cyan);
+      padding: 5px 2px;
+      font-size: 8px;
+    }
+
+    .log-table td {
+      padding: 5px 2px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .win { color: var(--win-color) !important; font-weight: 800; }
+    .loss { color: var(--loss-color) !important; font-weight: 800; }
+    .jackpot { color: var(--gold) !important; font-weight: 900; }
+
+    #status-popup {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      font-size: 26px;
+      font-weight: 900;
+      z-index: 100;
+      pointer-events: none;
+      transition: 0.3s;
+      text-align: center;
+      width: 100%;
+    }
+
+    .pop-active {
+      transform: translate(-50%, -50%) scale(1.1) !important;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ব্যাকগ্রাউন্ড ওয়েবসাইট -->
+  <iframe id="bg-website" src="https://dkwin10.com/#/register?invitationCode=411522198177"></iframe>
+
+  <!-- ফ্লোটিং হ্যাক বক্স -->
+  <div class="rgb-card" id="floating-hack">
+    <div class="content-layer">
+      
+      <!-- ড্র্যাগ এবং ছোট/বড় করার হেডার -->
+      <div class="drag-header" id="drag-handle">
+        <span class="drag-title">✥ atikznoreix VIP</span>
+        <div class="control-btns">
+          <button class="ctrl-btn" onclick="scaleBox(-0.1)" title="ছোট করুন">−</button>
+          <button class="ctrl-btn" onclick="scaleBox(0.1)" title="বড় করুন">+</button>
+          <button class="ctrl-btn" id="min-btn" onclick="toggleMinimize()" title="মিনিমাইজ">_</button>
+        </div>
+      </div>
+
+      <div class="page-wrapper" id="hack-body">
+        <!-- লগইন পেজ -->
+        <div id="login-page">
+          <!-- নিচের src তে আপনার ছবির ডিরেক্ট লিংক বসানো হয়েছে -->
+          <img src="https://i.ibb.co/60LV38CX/IMG-20260412-203629-414.jpg" id="user-avatar" class="profile-pic" alt="Profile">
+          <div class="brand-name">atikznoreix NUMBER HACK</div>
+          <input type="password" id="pass-input" class="pass-input" placeholder="Password">
+          <button class="login-btn" onclick="checkPass()">LOGIN</button>
+        </div>
+
+        <!-- মেইন হ্যাক স্ক্রিন -->
+        <div id="main-content">
+          <div class="top-section">
+            <div id="top-period">PERIOD: loading...</div>
+            <div id="sig-display">WAIT</div>
+            <div class="lucky-row">
+              <div id="n1" class="lucky-num">-</div>
+              <div id="n2" class="lucky-num">-</div>
+            </div>
+            <div class="timer-box" id="timer-display">00:30</div>
+          </div>
+
+          <div class="stats-container">
+            <div id="accuracy-val">ACCURACY: 100%</div>
+            <div class="count-grid">
+              <div style="color:var(--win-color)">WIN: <span id="w-cnt">0</span></div>
+              <div style="color:var(--loss-color)">LOSS: <span id="l-cnt">0</span></div>
+              <div style="color:var(--gold)">JACK: <span id="j-cnt">0</span></div>
+            </div>
+          </div>
+
+          <div class="history-section">
+            <div id="status-popup"></div>
+            <table class="log-table">
+              <thead>
+                <tr>
+                  <th>PRD</th>
+                  <th>PRED</th>
+                  <th>RES</th>
+                  <th>STS</th>
+                </tr>
+              </thead>
+              <tbody id="log-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    let lastIssue = "";
+    let gameMem = { pred: null, nums: [], period: "" };
+    let score = { win: 0, loss: 0, jack: 0, total: 0 };
+    let currentScale = 1;
+    let isMinimized = false;
+
+    // বক্স ছোট/বড় (Scale) করার ফাংশন
+    function scaleBox(delta) {
+      if (isMinimized) return;
+      const box = document.getElementById('floating-hack');
+      currentScale = Math.min(Math.max(0.65, currentScale + delta), 1.6);
+      box.style.transform = `scale(${currentScale})`;
+      box.style.transformOrigin = 'top right';
+    }
+
+    // বক্স মিনিমাইজ/ম্যাক্সিমাইজ করার ফাংশন
+    function toggleMinimize() {
+      const box = document.getElementById('floating-hack');
+      const body = document.getElementById('hack-body');
+      const btn = document.getElementById('min-btn');
+      
+      isMinimized = !isMinimized;
+      if (isMinimized) {
+        box.classList.add('minimized');
+        body.style.display = 'none';
+        btn.innerText = '▢';
+      } else {
+        box.classList.remove('minimized');
+        body.style.display = 'block';
+        btn.innerText = '_';
+      }
+    }
+
+    // ড্র্যাগ করে যেকোনো কোণায় নেওয়ার ফাংশন (মাউস ও মোবাইল টাচ সাপোর্ট)
+    const dragItem = document.getElementById("floating-hack");
+    const dragHandle = document.getElementById("drag-handle");
+    let active = false;
+    let currentX, currentY, initialX, initialY;
+    let xOffset = 0, yOffset = 0;
+
+    dragHandle.addEventListener("touchstart", dragStart, { passive: false });
+    document.addEventListener("touchend", dragEnd, false);
+    document.addEventListener("touchmove", drag, { passive: false });
+
+    dragHandle.addEventListener("mousedown", dragStart, false);
+    document.addEventListener("mouseup", dragEnd, false);
+    document.addEventListener("mousemove", drag, false);
+
+    function dragStart(e) {
+      if (e.target.tagName === 'BUTTON') return;
+      if (e.type === "touchstart") {
+        initialX = e.touches[0].clientX - xOffset;
+        initialY = e.touches[0].clientY - yOffset;
+      } else {
+        initialX = e.clientX - xOffset;
+        initialY = e.clientY - yOffset;
+      }
+      active = true;
+    }
+
+    function dragEnd() {
+      initialX = currentX;
+      initialY = currentY;
+      active = false;
+    }
+
+    function drag(e) {
+      if (active) {
+        e.preventDefault();
+        if (e.type === "touchmove") {
+          currentX = e.touches[0].clientX - initialX;
+          currentY = e.touches[0].clientY - initialY;
+        } else {
+          currentX = e.clientX - initialX;
+          currentY = e.clientY - initialY;
+        }
+        xOffset = currentX;
+        yOffset = currentY;
+        dragItem.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) scale(${currentScale})`;
+      }
+    }
+
+    // পাসওয়ার্ড চেক
+    function checkPass() {
+      const input = document.getElementById('pass-input').value;
+      if (input === "2233") {
+        document.getElementById('login-page').style.display = "none";
+        document.getElementById('main-content').style.display = "flex";
+        syncGame();
+        startClock();
+      } else {
+        window.location.href = "https://t.me/T_A_R_I_K_U_L_B_O_S_S";
+      }
+    }
+
+    // গেম ডাটা সিঙ্ক
+    async function syncGame() {
+      try {
+        let res = await fetch("https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json?" + Date.now());
+        let data = await res.json();
+        let latest = data.data.list[0];
+        let curIssue = latest.issueNumber;
+        let nexIssue = (BigInt(curIssue) + 1n).toString();
+        document.getElementById('top-period').innerText = "PERIOD: " + nexIssue.slice(-5);
+        
+        if (curIssue !== lastIssue) {
+          if (gameMem.pred !== null) processResult(latest);
+          setNewSignal(nexIssue);
+          lastIssue = curIssue;
+        }
+      } catch (e) {}
+    }
+
+    function setNewSignal(p) {
+      gameMem.period = p;
+      let hash = 0;
+      for (let i = 0; i < p.length; i++) {
+        hash = ((hash << 5) - hash) + p.charCodeAt(i);
+        hash |= 0;
+      }
+      let finalVal = Math.abs(hash);
+      gameMem.pred = (finalVal % 7 === 0 || finalVal % 3 === 0) ? "BIG" : "SMALL";
+      let n1, n2;
+      if (gameMem.pred === "BIG") {
+        n1 = finalVal % 5;
+        n2 = (finalVal >> 3) % 5;
+        if (n1 === n2) n2 = (n1 === 4) ? 0 : n1 + 1;
+      } else {
+        n1 = 5 + (finalVal % 5);
+        n2 = 5 + ((finalVal >> 2) % 5);
+        if (n1 === n2) n2 = (n1 === 9) ? 5 : n1 + 1;
+      }
+      gameMem.nums = [n1, n2];
+      document.getElementById('sig-display').innerText = gameMem.pred;
+      document.getElementById('n1').innerText = n1;
+      document.getElementById('n2').innerText = n2;
+    }
+
+    function processResult(res) {
+      const num = parseInt(res.number);
+      const resType = num >= 5 ? "BIG" : "SMALL";
+      const popup = document.getElementById('status-popup');
+      let status = "LOSS", sCls = "loss", pColor = "#ff2e5b";
+      score.total++;
+
+      if (gameMem.nums.includes(num)) {
+        status = "JACKPOT";
+        sCls = "jackpot";
+        pColor = "#ffcc00";
+        score.jack++;
+        score.win++;
+      } else if (gameMem.pred === resType) {
+        status = "WIN";
+        sCls = "win";
+        pColor = "#00ffa3";
+        score.win++;
+      } else {
+        score.loss++;
+      }
+
+      popup.innerText = status;
+      popup.style.color = pColor;
+      popup.style.textShadow = `0 0 20px ${pColor}`;
+      popup.className = "pop-active";
+      setTimeout(() => popup.className = "", 2000);
+
+      document.getElementById('w-cnt').innerText = score.win;
+      document.getElementById('l-cnt').innerText = score.loss;
+      document.getElementById('j-cnt').innerText = score.jack;
+      
+      let acc = score.total > 0 ? ((score.win / score.total) * 100).toFixed(0) : 100;
+      document.getElementById('accuracy-val').innerText = `ACCURACY: ${acc}%`;
+
+      let row = `<tr><td>${gameMem.period.slice(-3)}</td><td>${gameMem.pred}</td><td>${resType}(${num})</td><td class="${sCls}">${status}</td></tr>`;
+      document.getElementById('log-body').insertAdjacentHTML('afterbegin', row);
+    }
+
+    function startClock() {
+      setInterval(() => {
+        let s = new Date().getUTCSeconds();
+        let r = 30 - (s % 30);
+        document.getElementById('timer-display').innerText = "00:" + (r < 10 ? "0" + r : r);
+        if (r === 30 || r === 1) syncGame();
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
